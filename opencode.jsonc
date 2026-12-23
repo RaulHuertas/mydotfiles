@@ -1,0 +1,52 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "plan",
+  "provider": {},
+  "mcp": {
+    //"f360": {
+    //  "enabled": true,
+    //  "type": "remote",
+    //  "transport": "http",
+    //  "url": "http://127.0.0.1:50822/mcp"
+    //},
+    "gitnexus": {
+      "type": "local",
+      "command": [
+        "gitnexus",
+        "mcp"
+      ]
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      "headers": {
+        "CONTEXT7_API_KEY": "ctx7sk-59cc87d9-5391-414d-9a03-8930bb395f33"
+      }
+    },
+    "servers": {
+      //"freecad": {
+      //  "type": "remote",
+      //  "url": "http://127.0.0.1:39280/mcp"
+      //}
+    }
+  },
+  "plugins": [
+    {
+      "package": "./plugins/prompt_processing_plugin",
+      "options": {
+        "serialPort": "COM4"
+      }
+    },
+    {
+      "package": "./plugins/plugin_limitador",
+      "options": {
+        "start_hour": 13,
+        "end_hour": 14,
+        "blocked_providers": [
+          "google"
+        ]
+      }
+    }
+  ]
+}
